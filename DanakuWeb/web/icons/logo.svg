@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="mmNavy" x1="8" y1="6" x2="120" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2440"/>
+      <stop offset="100%" stop-color="#1B3F6E"/>
+    </linearGradient>
+    <linearGradient id="mmGold" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6DC88"/>
+      <stop offset="100%" stop-color="#C89B2B"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#mmNavy)" stroke="url(#mmGold)" stroke-width="2.5"/>
+  <rect x="10" y="10" width="108" height="108" rx="22" stroke="#F2D16B" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="33" y1="25" x2="57" y2="25" stroke="#F2D16B" stroke-width="1.5" stroke-linecap="round"/>
+  <polygon points="64,22 67,25 64,28 61,25" fill="#F6DC88"/>
+  <line x1="71" y1="25" x2="95" y2="25" stroke="#F2D16B" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="64" y="46" text-anchor="middle" fill="#F6DC88" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="1.5">CV.</text>
+  <text x="64" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="0.8">MURIH</text>
+  <text x="64" y="93" text-anchor="middle" fill="#F2D16B" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="0.6">MAKMUR</text>
+  <rect x="31" y="103" width="66" height="3" rx="1.5" fill="url(#mmGold)"/>
+</svg>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationId>id.cvmurihmakmur.danaku</ApplicationId>
+    <ApplicationTitle>DANAKU</ApplicationTitle>
+    <ApplicationVersion>3</ApplicationVersion>
+    <ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <PublishTrimmed>false</PublishTrimmed>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AndroidAsset Include="..\DanakuWeb\web\index.html" Link="Assets\web\index.html" />
+    <AndroidAsset Include="..\DanakuWeb\web\css\**\*" Link="Assets\web\css\%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidAsset Include="..\DanakuWeb\web\js\**\*" Link="Assets\web\js\%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidAsset Include="..\DanakuWeb\web\icons\logo.svg" Link="Assets\web\icons\logo.svg" />
+    <AndroidAsset Include="..\DanakuWeb\web\icons\report-logo.png" Link="Assets\web\icons\report-logo.png" />
+    <AndroidAsset Include="..\DanakuWeb\web\icons\icon-192.png" Link="Assets\web\icons\icon-192.png" />
+    <AndroidAsset Include="..\DanakuWeb\web\icons\apple-touch-icon.png" Link="Assets\web\icons\apple-touch-icon.png" />
+  </ItemGroup>
+</Project>

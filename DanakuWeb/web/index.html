@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F2440" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DANAKU" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <title>DANAKU | CV. MURIH MAKMUR</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Langsung ke konten utama</a>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <img
+            class="brand-logo"
+            src="icons/report-logo.png"
+            alt="Logo CV. MURIH MAKMUR"
+            width="42"
+            height="42"
+            fetchpriority="high"
+          />
+          <div class="brand-text">
+            <h1 class="brand-name">DANAKU</h1>
+            <p class="brand-sub"><span id="headerCompanyName">CV. MURIH MAKMUR</span><span class="brand-ver"> · <span id="headerAppVersion">v1.2.0</span></span></p>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Navigasi Utama">
+          <button type="button" class="dnav-btn active" data-tab="input" aria-current="page">Input</button>
+          <button type="button" class="dnav-btn" data-tab="riwayat">Riwayat</button>
+          <button type="button" class="dnav-btn" data-tab="antrean">
+            <span>Antrean</span>
+            <span class="dnav-badge hidden" id="dnavQueueBadge">0</span>
+          </button>
+          <button type="button" class="dnav-btn" data-tab="pengaturan">Pengaturan</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="status-pill" id="btnStatusPill" aria-label="Buka tab antrean sinkronisasi">
+            <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+            <span id="statusText">Siap</span>
+          </button>
+
+          <button type="button" class="topbar-icon-btn" id="btnCheckUpdateTop" aria-label="Cek pembaruan aplikasi" title="Cek pembaruan aplikasi">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v11" />
+              <polyline points="7.5 10.5 12 15 16.5 10.5" />
+              <path d="M5 18.5h14" />
+            </svg>
+            <span class="update-dot hidden" id="topUpdateDot" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="topbar-icon-btn" id="btnToggleTheme" aria-label="Ganti ke mode gelap" aria-pressed="false" title="Ganti tema terang atau gelap">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8z" />
+            </svg>
+            <svg class="icon-sun hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2.5" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="21.5" />
+              <line x1="4.9" y1="4.9" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.1" y2="19.1" />
+              <line x1="2.5" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="21.5" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.1" y2="4.9" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- UPDATE NOTIFICATION BAR (tampil jika rilis baru ditemukan) -->
+    <div class="update-banner hidden" id="updateBanner" role="region" aria-label="Notifikasi pembaruan aplikasi">
+      <div class="update-banner-text">
+        <strong id="updateBannerTitle">Pembaruan DANAKU tersedia</strong>
+        <span id="updateBannerSub">Versi baru siap diunduh dari GitHub.</span>
+      </div>
+      <button type="button" class="btn-banner" id="btnOpenUpdateFromBanner">Lihat Update</button>
+    </div>
+
+    <!-- SETUP BANNER (tampil jika belum ada URL Apps Script) -->
+    <div class="setup-banner hidden" id="setupBanner" role="region" aria-label="Pemberitahuan koneksi Google Drive">
+      <div class="setup-banner-text">
+        <strong>Google Drive belum terhubung.</strong> Data tetap tersimpan di perangkat dan akan naik otomatis setelah URL Apps Script diisi.
+      </div>
+      <button type="button" class="btn-banner" id="btnGoSetup">Atur Drive</button>
+    </div>
+
+    <!-- GLOBAL ERROR BANNER (tampil jika DB lokal gagal dibuka) -->
+    <div class="error-banner hidden" id="globalErrorBanner" role="alert">
+      <div class="error-banner-text">
+        <strong>Gagal memuat data lokal.</strong>
+        <span id="globalErrorText">Terjadi kendala saat membuka penyimpanan perangkat.</span>
+      </div>
+      <button type="button" class="btn-chip-danger" id="btnRetryInit">Coba Lagi</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent" tabindex="-1">
+
+      <!-- ==================== TAB 1: INPUT TRANSAKSI ==================== -->
+      <section class="tab-panel active" id="panel-input" aria-label="Input Transaksi">
+        <div class="edit-banner hidden" id="editBanner" role="status">
+          <div>
+            <strong>Mode Edit Transaksi</strong>
+            <div class="edit-banner-sub" id="editBannerSub">Perubahan akan diperbarui juga di Google Sheets.</div>
+          </div>
+          <button type="button" class="btn-chip-danger" id="btnCancelEdit">Batal Edit</button>
+        </div>
+
+        <form id="txForm" class="tx-form mode-out" novalidate>
+          <!-- Focal Hero: Jenis Transaksi & Nominal -->
+          <div class="card card-hero-entry">
+            <div class="segmented" role="group" aria-label="Pilih jenis transaksi">
+              <button type="button" class="seg-btn active-out" id="btnJenisOut" data-jenis="pengeluaran" aria-pressed="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><polyline points="18 13 12 19 6 13" /></svg>
+                <span>Pengeluaran (D)</span>
+              </button>
+              <button type="button" class="seg-btn" id="btnJenisIn" data-jenis="pemasukan" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5" /><polyline points="6 11 12 5 18 11" /></svg>
+                <span>Pemasukan (K)</span>
+              </button>
+            </div>
+
+            <div class="mode-strip" id="modeStrip">
+              <span class="mode-tag" id="modeTag">DEBIT</span>
+              <span id="modeStripText">Pencatatan kas keluar</span>
+            </div>
+
+            <div class="nominal-box" id="nominalBox">
+              <label class="field-label" for="inpNominal">Nominal Transaksi (Wajib)</label>
+              <div class="nominal-input-wrap">
+                <span class="currency-prefix" aria-hidden="true">Rp</span>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  id="inpNominal"
+                  class="nominal-input"
+                  placeholder="0"
+                  aria-describedby="formValidationHint"
+                  required
+                />
+              </div>
+              <div class="quick-chips" role="group" aria-label="Tambah nominal cepat">
+                <button type="button" class="q-chip" data-add="25000">+25rb</button>
+                <button type="button" class="q-chip" data-add="50000">+50rb</button>
+                <button type="button" class="q-chip" data-add="100000">+100rb</button>
+                <button type="button" class="q-chip" data-add="500000">+500rb</button>
+                <button type="button" class="q-chip" data-add="1000000">+1jt</button>
+                <button type="button" class="q-chip q-chip-muted" id="btnClearNominal">Reset</button>
+              </div>
+            </div>
+
+            <div class="form-error-inline hidden" id="formValidationHint" role="alert"></div>
+          </div>
+
+          <!-- Rincian Utama -->
+          <div class="card card-flat">
+            <h2 class="section-title">Rincian Transaksi</h2>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="inpTanggal">Tanggal (Wajib)</label>
+                <input type="date" id="inpTanggal" class="input" required />
+              </div>
+              <div class="field">
+                <label class="field-label" for="inpNoBukti">No. Bukti</label>
+                <div class="input-with-btn">
+                  <input type="text" id="inpNoBukti" class="input" placeholder="Contoh: 1" autocomplete="off" />
+                  <button type="button" class="btn-inline" id="btnAutoBukti" title="Isi nomor bukti berikutnya">Auto</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="inpUraian">Uraian (Wajib)</label>
+              <input type="text" id="inpUraian" class="input" list="listUraian" placeholder="Contoh: Pembelian obat atau tagihan listrik" autocomplete="off" required />
+              <datalist id="listUraian"></datalist>
+              <div class="quick-chips mt-6" id="uraianQuickChips" aria-label="Saran uraian cepat"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="selPresetAkun">Pilih Cepat Akun (Opsional)</label>
+              <select id="selPresetAkun" class="input select-input">
+                <option value="">Pilih dari daftar akun atau ketik manual</option>
+              </select>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="inpNoAkun">No Akun</label>
+                <input type="text" id="inpNoAkun" class="input" placeholder="4001" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="inpAkun">Nama Akun</label>
+                <input type="text" id="inpAkun" class="input" placeholder="Modal Disetor" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Petani & Lahan (Opsional) -->
+          <div class="card card-flat">
+            <div class="section-title-row">
+              <h2 class="section-title">Data Petani &amp; Lahan</h2>
+              <span class="tag-optional">Opsional</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="inpNamaPetani">Nama Petani</label>
+              <input type="text" id="inpNamaPetani" class="input" list="listPetani" placeholder="Kosongkan jika bukan transaksi petani" autocomplete="off" />
+              <datalist id="listPetani"></datalist>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="inpBlok">Blok</label>
+                <input type="text" id="inpBlok" class="input" list="listBlok" placeholder="Contoh: A1" autocomplete="off" />
+                <datalist id="listBlok"></datalist>
+              </div>
+              <div class="field">
+                <label class="field-label" for="inpLuasan">Luasan (Ha)</label>
+                <input type="text" inputmode="decimal" id="inpLuasan" class="input" placeholder="Contoh: 2.5" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Lampiran Foto Nota -->
+          <div class="card card-flat">
+            <div class="section-title-row">
+              <h2 class="section-title">Foto Bukti / Nota</h2>
+              <span class="tag-optional">Arsip Drive</span>
+            </div>
+
+            <input type="file" id="fileCamera" accept="image/*" capture="environment" class="sr-only" />
+            <input type="file" id="fileGallery" accept="image/*" class="sr-only" />
+
+            <div class="photo-actions" id="photoActions">
+              <button type="button" class="btn-photo" id="btnTakePhoto">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+                <span>Ambil Kamera</span>
+              </button>
+              <button type="button" class="btn-photo btn-photo-sec" id="btnPickGallery">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
+                <span>Pilih Galeri</span>
+              </button>
+            </div>
+
+            <div class="photo-preview hidden" id="photoPreviewWrap">
+              <img id="photoPreviewImg" alt="Pratinjau foto nota transaksi" width="640" height="360" />
+              <div class="photo-preview-bar">
+                <span id="photoMetaText">Foto siap diunggah</span>
+                <button type="button" class="btn-chip-danger" id="btnRemovePhoto">Hapus Foto</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="submit-wrap">
+            <button type="submit" class="btn-primary btn-block btn-submit-mode" id="btnSubmitTx">
+              <span id="btnSubmitLabel">Simpan Pengeluaran &amp; Kirim ke Drive</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== TAB 2: RIWAYAT / BUKU KAS ==================== -->
+      <section class="tab-panel" id="panel-riwayat" aria-label="Riwayat Transaksi">
+        <div class="month-bar">
+          <button type="button" class="icon-btn" id="btnPrevMonth" aria-label="Bulan sebelumnya">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
+          <div class="month-label-wrap">
+            <h2 class="month-title" id="lblCurrentMonth">Desember 2026</h2>
+            <p class="month-sub" id="lblMonthSheet">Tab Sheets: Des-2026</p>
+          </div>
+          <button type="button" class="icon-btn" id="btnNextMonth" aria-label="Bulan berikutnya">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+        </div>
+
+        <!-- Asymmetric Focal Saldo Hero + Debit/Kredit Split -->
+        <div class="summary-hero">
+          <div class="kpi-saldo">
+            <div class="summary-top">
+              <span class="summary-badge">SALDO PERIODE</span>
+              <span class="summary-count" id="sumCount">0 transaksi</span>
+            </div>
+            <div class="summary-saldo" id="sumSaldo">Rp 0</div>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-metric metric-card-out">
+              <span class="metric-label">Pengeluaran (Debit)</span>
+              <span class="metric-val metric-out" id="sumOut">Rp 0</span>
+            </div>
+            <div class="summary-metric metric-card-in">
+              <span class="metric-label">Pemasukan (Kredit)</span>
+              <span class="metric-val metric-in" id="sumIn">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar Riwayat -->
+        <div class="history-tools">
+          <div class="search-row">
+            <div class="search-wrap">
+              <label class="sr-only" for="inpSearch">Cari transaksi</label>
+              <input type="search" id="inpSearch" class="input search-input" placeholder="Cari uraian, petani, blok, akun, no. bukti..." />
+            </div>
+            <button type="button" class="btn-view-toggle" id="btnToggleView" aria-pressed="false">Tabel</button>
+          </div>
+
+          <div class="tool-row">
+            <div class="filter-chips" id="filterChips" role="group" aria-label="Filter transaksi">
+              <button type="button" class="f-chip active" data-filter="all" aria-pressed="true">Semua</button>
+              <button type="button" class="f-chip" data-filter="pemasukan" aria-pressed="false">Pemasukan</button>
+              <button type="button" class="f-chip" data-filter="pengeluaran" aria-pressed="false">Pengeluaran</button>
+              <button type="button" class="f-chip" data-filter="unsynced" aria-pressed="false">Antrean</button>
+            </div>
+          </div>
+
+          <div class="action-strip">
+            <button type="button" class="btn-soft" id="btnPullCloud">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></svg>
+              <span id="btnPullCloudLabel">Tarik Data Drive</span>
+            </button>
+            <button type="button" class="btn-soft" id="btnOpenSheetQuick">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
+              <span>Buka Google Sheets</span>
+            </button>
+          </div>
+
+          <div class="export-cards">
+            <button type="button" class="exp-card exp-card-xlsx" id="btnExportExcel">
+              <span class="exp-icon exp-icon-xlsx" aria-hidden="true">XLS</span>
+              <div>
+                <div class="exp-label">Export Excel</div>
+                <div class="exp-sub">Logo + Rumus</div>
+              </div>
+            </button>
+            <button type="button" class="exp-card exp-card-png" id="btnExportPng">
+              <span class="exp-icon exp-icon-png" aria-hidden="true">PNG</span>
+              <div>
+                <div class="exp-label">Export PNG</div>
+                <div class="exp-sub">Logo + TTD</div>
+              </div>
+            </button>
+            <button type="button" class="exp-card exp-card-pdf" id="btnExportPdf">
+              <span class="exp-icon exp-icon-pdf" aria-hidden="true">PDF</span>
+              <div>
+                <div class="exp-label">Export PDF</div>
+                <div class="exp-sub">A4 + Logo + TTD</div>
+              </div>
+            </button>
+          </div>
+
+          <details class="sign-settings-box" id="signSettingsBox">
+            <summary class="sign-settings-summary">
+              <span>Pengaturan Kota &amp; Tanda Tangan Laporan</span>
+              <span class="sign-summary-hint">Atur</span>
+            </summary>
+            <div class="sign-settings-grid">
+              <div class="field">
+                <label class="field-label" for="inpReportWilayah">Kota / Wilayah</label>
+                <input type="text" id="inpReportWilayah" class="input input-sm" placeholder="Contoh: Lampung" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="inpReportPimpinan">Mengetahui (Pimpinan)</label>
+                <input type="text" id="inpReportPimpinan" class="input input-sm" placeholder="Nama Pimpinan CV" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="inpReportPj">Penanggung Jawab</label>
+                <input type="text" id="inpReportPj" class="input input-sm" placeholder="Nama Admin" autocomplete="off" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Status Loading / Error khusus Riwayat -->
+        <div id="historyStatusBox" class="state-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- List Kartu -->
+        <div id="txListContainer" class="tx-list">
+          <div class="loading-state" role="status">Memuat daftar transaksi dari penyimpanan lokal...</div>
+        </div>
+
+        <!-- Tabel Buku Kas -->
+        <div id="txTableWrap" class="table-wrap hidden">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>No Akun</th>
+                <th>Tanggal</th>
+                <th>Nama Petani</th>
+                <th>Blok</th>
+                <th class="num">Ha</th>
+                <th>Bukti</th>
+                <th>Uraian</th>
+                <th>Akun</th>
+                <th class="num">Pengeluaran</th>
+                <th class="num">Pemasukan</th>
+                <th class="num">Saldo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ANTREAN & SINKRONISASI ==================== -->
+      <section class="tab-panel" id="panel-antrean" aria-label="Antrean Sinkronisasi">
+        <div class="card sync-hero-card">
+          <div class="sync-hero-row">
+            <div>
+              <h2 class="sync-hero-title" id="queueTitle">Semua Data Tersinkron</h2>
+              <p class="sync-hero-sub" id="queueSubtitle">Tidak ada transaksi yang menunggu pengiriman ke Google Drive.</p>
+            </div>
+            <div class="queue-big-num" id="queueBigNum" aria-label="Jumlah antrean">0</div>
+          </div>
+
+          <div class="sync-meta-list">
+            <div class="sync-meta-item">
+              <span>Status Jaringan</span>
+              <strong id="queueNetState">Online</strong>
+            </div>
+            <div class="sync-meta-item">
+              <span>Sinkron Terakhir</span>
+              <strong id="queueLastSync">Belum pernah</strong>
+            </div>
+          </div>
+
+          <div class="btn-stack mt-12">
+            <button type="button" class="btn-primary btn-block" id="btnSyncAllNow">Kirim Semua Antrean ke Drive</button>
+            <div class="grid-2 mt-8">
+              <button type="button" class="btn-secondary" id="btnQueueOpenSheet">Buka Google Sheets</button>
+              <button type="button" class="btn-secondary" id="btnQueueDownloadXlsx">Unduh Excel Drive</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header-inline">
+          <h2 class="section-title-inline">Daftar Antrean / Gagal Kirim</h2>
+          <span class="muted-small" id="queueListHint">Terkirim otomatis saat online</span>
+        </div>
+        <div id="queueListContainer" class="tx-list"></div>
+      </section>
+
+      <!-- ==================== TAB 4: PENGATURAN ==================== -->
+      <section class="tab-panel" id="panel-pengaturan" aria-label="Pengaturan Aplikasi">
+        <!-- Koneksi Google Drive -->
+        <div class="card card-flat">
+          <h2 class="section-title">Koneksi Google Drive &amp; Sheets</h2>
+
+          <div class="conn-result ok hidden" id="lockedDriveNotice">
+            <strong>Koneksi Google Drive Terpasang Paten.</strong>
+            Aplikasi DANAKU terhubung langsung ke Google Sheets dan Folder Nota <strong>CV. MURIH MAKMUR</strong>. Petugas cukup mengisi Nama Petugas di bawah lalu mulai mencatat transaksi.
+          </div>
+
+          <div id="manualDriveFields">
+            <p class="helper-text">
+              Tempel URL Web App dari Google Apps Script Anda. Semua HP petugas yang memakai URL dan PIN yang sama akan terhubung ke satu file Google Sheets dan folder nota yang sama.
+            </p>
+
+            <div class="field">
+              <label class="field-label" for="setGasUrl">Web App URL Google Apps Script</label>
+              <input type="url" id="setGasUrl" class="input" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="setApiToken">PIN / Token Keamanan</label>
+              <input type="text" id="setApiToken" class="input" placeholder="MURIHMAKMUR" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="setPetugas">Nama Petugas / Perangkat</label>
+              <input type="text" id="setPetugas" class="input" placeholder="Contoh: Admin Kantor" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="setCompanyName">Judul Perusahaan</label>
+              <input type="text" id="setCompanyName" class="input" placeholder="CV. MURIH MAKMUR" />
+            </div>
+          </div>
+
+          <label class="toggle-row" for="setAutoSync">
+            <span>Kirim otomatis saat transaksi disimpan dan saat sinyal kembali</span>
+            <input type="checkbox" id="setAutoSync" checked />
+          </label>
+
+          <div class="grid-2 mt-12">
+            <button type="button" class="btn-secondary" id="btnSaveSettings">Simpan Pengaturan</button>
+            <button type="button" class="btn-primary" id="btnTestConnection">Tes Koneksi Drive</button>
+          </div>
+
+          <div class="conn-result hidden" id="connResultBox" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Pembaruan Aplikasi via GitHub Releases -->
+        <div class="card card-update-panel">
+          <div class="section-title-row">
+            <h2 class="section-title">Pembaruan Aplikasi (GitHub)</h2>
+            <span class="version-chip" id="settingsVersionChip">v1.2.0</span>
+          </div>
+          <p class="helper-text">
+            Cek rilis APK terbaru langsung dari repositori GitHub <code>deathhc/danaku</code> lalu unduh dan pasang pembaruan langsung dari aplikasi.
+          </p>
+
+          <div class="update-meta-row">
+            <div>
+              <span class="meta-k">Versi Terpasang</span>
+              <strong class="meta-v" id="lblInstalledVersion">v1.2.0 (Build 3)</strong>
+            </div>
+            <div>
+              <span class="meta-k">Status Cek Terakhir</span>
+              <strong class="meta-v" id="lblUpdateStatus">Belum dicek</strong>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-12">
+            <button type="button" class="btn-primary" id="btnCheckUpdateSettings">Cek Pembaruan</button>
+            <button type="button" class="btn-secondary" id="btnOpenGithubReleases">Buka Rilis GitHub</button>
+          </div>
+        </div>
+
+        <!-- Master Daftar Akun -->
+        <div class="card card-flat">
+          <h2 class="section-title">Master Pilihan Cepat Akun</h2>
+          <p class="helper-text">Tambahkan kode dan nama akun yang sering dipakai agar tinggal pilih saat input transaksi.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="newAkunNo">No Akun</label>
+              <input type="text" id="newAkunNo" class="input" placeholder="Misal: 5005" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="newAkunNama">Nama Akun</label>
+              <input type="text" id="newAkunNama" class="input" placeholder="Misal: Pupuk" />
+            </div>
+          </div>
+          <button type="button" class="btn-secondary btn-block mt-8" id="btnAddAkun">Tambah ke Daftar Akun</button>
+          <div id="masterAkunList" class="master-list mt-12"></div>
+        </div>
+
+        <!-- Panduan Setup (muncul hanya jika mode tidak terkunci) -->
+        <div class="card card-flat" id="setupGuideCard">
+          <h2 class="section-title">Panduan Setup Google Drive</h2>
+          <ol class="guide-steps">
+            <li>Buka Google Drive lalu buat <strong>Google Sheets baru</strong> (misalnya Laporan Transaksi CV Murih Makmur).</li>
+            <li>Pilih menu <strong>Ekstensi, lalu Apps Script</strong>, kemudian tempel isi file <code>Code.gs</code>.</li>
+            <li>Samakan <code>API_TOKEN</code> di <code>Code.gs</code> dengan PIN di atas (default <code>MURIHMAKMUR</code>).</li>
+            <li>Pilih <strong>Deploy, New deployment, Web app</strong> dengan akses <em>Execute as: Me</em> dan <em>Who has access: Anyone</em>.</li>
+            <li>Salin URL berakhiran <code>/exec</code>, tempel di kolom atas, lalu tekan <strong>Tes Koneksi Drive</strong>.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION (MOBILE) -->
+    <nav class="bottom-nav" aria-label="Menu Navigasi Bawah">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-btn active" data-tab="input" aria-current="page">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></svg>
+          <span>Input</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="riwayat">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+          <span>Riwayat</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="antrean">
+          <span class="nav-icon-wrap">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" /></svg>
+            <span class="nav-badge hidden" id="navQueueBadge">0</span>
+          </span>
+          <span>Antrean</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="pengaturan">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+          <span>Pengaturan</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- DETAIL MODAL / BOTTOM SHEET -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="detailTitle">Detail Transaksi</h2>
+          <p class="modal-sub" id="detailSub"></p>
+        </div>
+        <button type="button" class="icon-btn-sm" id="btnCloseDetail" aria-label="Tutup detail transaksi">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-actions" id="detailActions"></div>
+    </div>
+  </div>
+
+  <!-- AUTO-UPDATE MODAL -->
+  <div class="modal-backdrop hidden" id="updateModal" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
+    <div class="modal-sheet modal-sheet-compact">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="updateModalTitle">Cek Pembaruan DANAKU</h2>
+          <p class="modal-sub" id="updateModalSub">GitHub Releases (deathhc/danaku)</p>
+        </div>
+        <button type="button" class="icon-btn-sm" id="btnCloseUpdateModal" aria-label="Tutup dialog pembaruan">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="updateModalBody"></div>
+      <div class="modal-actions modal-actions-update" id="updateModalActions"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/updater.js"></script>
+  <script src="js/report-logo-data.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.hostname !== 'danaku.local' && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

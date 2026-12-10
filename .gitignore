@@ -1,0 +1,11 @@
+*.apk
+*.aab
+*.jks
+*.keystore
+bin/
+obj/
+.vs/
+.idea/
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "name": "DANAKU | CV. MURIH MAKMUR",
+  "short_name": "DANAKU",
+  "description": "Aplikasi pencatatan transaksi harian CV. MURIH MAKMUR terhubung otomatis ke Google Sheets dan Google Drive.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6F9",
+  "theme_color": "#0F2440",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

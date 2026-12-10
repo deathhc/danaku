@@ -1,0 +1,7 @@
+{
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "apkUrl": "https://github.com/deathhc/danaku/releases/latest/download/DANAKU-v1.2.0.apk",
+  "apkSizeBytes": 21031363,
+  "changelog": "Pembaruan DANAKU v1.2.0: antarmuka baru bertema Navy Eksekutif dan Emas dengan dukungan mode Terang/Gelap, aksesibilitas keyboard penuh, tombol Cek Pembaruan otomatis dari GitHub Releases, serta perbaikan stabilitas sinkronisasi Google Drive."
+}
